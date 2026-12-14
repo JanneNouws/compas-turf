@@ -1,0 +1,126 @@
+* {
+  box-sizing: border-box;
+  user-select: none;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: system-ui, sans-serif;
+  color: #ffffff;
+  background-color: #0b0d13;
+  overflow: hidden;
+}
+
+.kijk-pijl {
+  width: 0;
+  height: 0;
+  border-left: 12px solid transparent;
+  border-right: 12px solid transparent;
+  border-top: 20px solid #ffffff;
+  margin-bottom: 14px;
+}
+
+/* De buitenste kleurencirkel om het kompas heen */
+.kleur-cirkel {
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: hsl(0, 90%, 55%);
+  box-shadow: 0 0 40px hsl(0, 90%, 55%);
+  transition: background-color 0.1s ease, box-shadow 0.1s ease;
+}
+
+/* Het ronde kompas zelf binnenin de kleurencirkel */
+.kompas {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background-color: #141824;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  touch-action: none;
+}
+
+.kompas:active {
+  cursor: grabbing;
+}
+
+.letter {
+  position: absolute;
+  font-weight: 800;
+  font-size: 1.4rem;
+  color: #e2e8f0;
+}
+
+.noord {
+  top: 14px;
+  color: #ff453a;
+}
+
+.oost {
+  right: 18px;
+}
+
+.zuid {
+  bottom: 14px;
+}
+
+.west {
+  left: 18px;
+}
+
+.naald {
+  width: 10px;
+  height: 170px;
+  background: linear-gradient(to bottom, #ff453a 50%, #ffffff 50%);
+  border-radius: 5px;
+}
+
+.midden-punt {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: #ffffff;
+  border-radius: 50%;
+  border: 3px solid #141824;
+}
+
+.uitlezing {
+  margin-top: 24px;
+  text-align: center;
+}
+
+.graden {
+  font-size: 2.8rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.richting {
+  font-size: 1.3rem;
+  color: #94a3b8;
+  margin-top: 6px;
+}
+
+button {
+  margin-top: 20px;
+  padding: 10px 20px;
+  border: 1px solid #334155;
+  border-radius: 999px;
+  background: #1e293b;
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+}
