@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kompas - Ontvanger</title>
+
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: #0b0d13;
+            color: white;
+            font-family: system-ui, sans-serif;
+            transition: background 0.3s;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2rem;
+        }
+
+        #status {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        #details {
+            color: #ddd;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Telefoon 2</h1>
+    <div id="status">Verbinden met Firebase...</div>
+    <div id="details">Wachten op beweging</div>
+
+    <script type="module">
+        import { initializeApp }
+            from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+
+        import { getDatabase, ref, onValue }
+            from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
+
+        import { getAuth, signInAnonymously }
+            from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+        import { firebaseConfig }
+            from "./firebase-config.js";
+
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+        const auth = getAuth(app);
+
+        const status = document.getElementById("status");
+        const details = document.getElementById("details");
+
+        // Onthoud of er al beweging is gedetecteerd.
+        let bewegingOntdekt = false;
+
+        signInAnonymously(auth)
+            .then(() => {
+                const statusRef = ref(db, "demo/status");
+
+                onValue(statusRef, (snapshot) => {
+                    const data = snapshot.val();
+
+                    if (data && data.active === true) {
+                        bewegingOntdekt = true;
+                    }
+
+                    if (bewegingOntdekt) {
+                        document.body.style.background = "#16803c";
+                        status.textContent = "BEWEGING GEDETECTEERD!";
+                        details.textContent = "De beweging is geregistreerd.";
+                    } else {
+                        document.body.style.background = "#0b0d13";
+                        status.textContent = "Geen beweging";
+                        details.textContent = "Wachten op beweging...";
+                    }
+                });
+            })
+            .catch((error) => {
+                status.textContent = "Verbindingsfout";
+                details.textContent = error.message;
+                console.error(error);
+            });
+    </script>
+</body>
+
+</html>
